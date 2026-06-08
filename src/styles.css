@@ -1,0 +1,173 @@
+:root{
+  --bg:#f7f7fa;
+  --accent:#ff6b6b;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --max-width:1100px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  --bg-img: url('/images/unnamed.jpg'); /* sobrescribe con tu JPG/PNG */
+  margin:0;
+  background-color:var(--bg);
+  background-image: var(--bg-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color:#111;
+  font-family:Inter, system-ui, sans-serif;
+  line-height:1.4;
+}
+.container{max-width:var(--max-width);margin:0 auto;padding:0 16px}
+
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.95);backdrop-filter: blur(4px);border-bottom:1px solid #e6e6ef}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{margin:0;font-size:1.2rem;color:#111}
+.nav{list-style:none;margin:0;padding:0;display:flex;gap:14px}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:6px;display:inline-block}
+.nav a:hover{background:rgba(0,0,0,0.04);color:var(--accent)}
+
+/* Login dropdown en header (ubicado top-left) */
+.login-area{position:relative;margin-right:12px;display:flex;flex-direction:column;align-items:flex-start}
+.login-box{position:absolute;left:0;top:calc(100% + 8px);width:260px;background:rgba(255,255,255,0.98);padding:12px;border-radius:8px;box-shadow:0 8px 20px rgba(16,24,40,0.12);z-index:70;display:none}
+.login-box[aria-hidden="false"]{display:block}
+.login-form{display:grid;gap:8px}
+.login-form label{font-weight:600;color:var(--muted);font-size:0.9rem}
+.login-form input{padding:8px;border-radius:8px;border:1px solid #e8e8f0;background:#fff}
+.login-form .btn{padding:8px}
+
+/* Estilos para la opción de desbloqueo dentro del dropdown de login */
+
+
+@media (max-width:700px){
+  .login-box{left:8px;right:8px;width:auto}
+}
+
+.hero{background:linear-gradient(135deg,#fff 0%, #f3f4f6 100%);padding:48px 0}
+.hero-inner{text-align:center}
+.hero h2{margin:0 0 8px;font-size:2rem}
+.hero p{margin:0 0 16px;color:var(--muted)}
+
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;border:none;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid #eee}
+
+.products{padding:36px 0}
+.products h3{margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border-radius:10px;padding:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);display:flex;flex-direction:column;align-items:center;text-align:center}
+.card img{width:100%;height:320px;object-fit:cover;border-radius:8px}
+.card h4{margin:12px 0 6px;font-size:1rem}
+.price{color:var(--accent);font-weight:700;margin:0 0 12px}
+.card .btn{width:100%}
+
+.site-footer{padding:18px 0;border-top:1px solid #e6e6ef;background:#fff}
+.footer-inner{text-align:center;color:var(--muted)}
+
+@media (max-width:600px){
+  .hero h2{font-size:1.4rem}
+  .card img{height:260px}
+}
+
+/* Utilidad para usar JPG/PNG como fondo.
+  Ejemplos de uso:
+  1) Establecer en el body con inline style:
+    <body style="--bg-img: url('images/mi-foto.jpg')">
+
+  2) Usar la clase en una sección y pasar la imagen por inline style:
+    <section class="hero bg-image" style="--bg-img: url('images/mi-foto.png')">
+
+  3) Cambiar la ruta por defecto editando --bg-img arriba en :root o en el body.
+*/
+
+.bg-image{
+  background-image: var(--bg-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Carrusel principal */
+.carousel{padding:18px 0}
+.carousel .carousel-inner{position:relative;overflow:hidden;border-radius:12px}
+.carousel .slide{display:none;width:100%}
+.carousel .slide img{width:100%;height:360px;object-fit:cover;display:block;border-radius:12px}
+.carousel .slide.active{display:block}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.45);color:#fff;border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:30}
+.carousel-btn.prev{left:12px}
+.carousel-btn.next{right:12px}
+.carousel-indicators{display:flex;gap:8px;justify-content:center;padding:10px 0}
+.carousel-indicators button{width:10px;height:10px;border-radius:50%;border:none;background:rgba(0,0,0,0.25);cursor:pointer}
+.carousel-indicators button.active{background:var(--accent)}
+
+@media (max-width:700px){
+  .carousel .slide img{height:220px}
+}
+
+/* Estilos del formulario de registro */
+.register{padding:32px 0;background:rgba(255,255,255,0.95);border-radius:12px;margin:28px 0}
+.register h3{margin:0 0 12px}
+.register-form{display:grid;grid-template-columns:1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{color:var(--muted);font-weight:600;font-size:0.95rem}
+.form-group input{padding:10px;border-radius:8px;border:1px solid #e8e8f0;background:#fff}
+.register-form .btn{grid-column:1 / -1;padding:12px}
+.muted{color:var(--muted);margin-top:8px}
+
+@media (min-width:700px){
+  .register-form{grid-template-columns:1fr 1fr;gap:14px}
+  .form-group{width:100%}
+  .register-form .btn{grid-column:1 / -1}
+}
+
+/* Estilos formulario de contacto */
+.contact{padding:28px 0;background:rgba(255,255,255,0.95);border-radius:12px;margin:20px 0}
+.contact h3{margin:0 0 12px}
+.contact-form{display:grid;grid-template-columns:1fr;gap:12px}
+.contact-form .form-group{display:flex;flex-direction:column;gap:6px}
+.contact-form input,.contact-form textarea{padding:10px;border-radius:8px;border:1px solid #e8e8f0;background:#fff}
+.contact-form .btn{padding:12px}
+
+@media (min-width:700px){
+  .contact-form{grid-template-columns:1fr 1fr}
+  .contact-form .form-group{grid-column:span 1}
+  .contact-form .form-group:nth-child(3){grid-column:1 / -1}
+  .contact-form .btn{grid-column:1 / -1}
+}
+
+/* Panel de contacto pequeño anclado a la derecha en pantallas grandes */
+@media (min-width:900px){
+  /* Widget en pantallas grandes: fijado abajo a la derecha, colapsable */
+  .contact.container{
+    position:fixed;
+    right:18px;
+    bottom:18px; /* abajo */
+    width:380px;
+    max-width:calc(100% - 40px);
+    margin:0;
+    padding:0; /* padding manejado en header/body */
+    box-shadow:0 10px 30px rgba(16,24,40,0.12);
+    border-radius:12px;
+    background:transparent; /* transparente, body tendrá fondo */
+    z-index:60;
+    overflow:visible;
+  }
+  .contact-header{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.98);border-radius:12px;padding:8px 12px}
+  .contact-toggle{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+  .contact-body{background:rgba(255,255,255,0.98);border-radius:8px;margin-top:8px;padding:12px 14px;max-height:0;overflow:hidden;transition:max-height 0.28s ease,padding 0.28s ease}
+  .contact h3{font-size:1rem;margin:0 0 8px}
+  .contact-form input,.contact-form textarea{padding:8px}
+  .contact-form .btn{padding:10px;font-size:0.95rem}
+  .contact.container.open .contact-body{max-height:70vh;padding:12px 14px}
+}
+
+/* En pantallas pequeñas el panel vuelve a su flujo normal y es full-width */
+@media (max-width:899px){
+  .contact.container{position:static;width:auto;padding:18px;margin:20px 0}
+  .contact-header{display:block}
+  .contact-toggle{width:100%;text-align:left}
+  .contact-body{max-height:none;padding:0;margin-top:8px}
+}
